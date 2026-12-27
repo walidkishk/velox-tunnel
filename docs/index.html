@@ -97,8 +97,11 @@
     background:rgba(53,227,155,.06);border:1px solid var(--line);
     border-radius:14px;padding:14px 16px;
   }
-  .shots{display:grid;gap:14px;margin-top:12px}
-  .shots img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  /* the four screenshots side by side, in one row that scrolls on a phone */
+  .shots{display:flex;gap:14px;margin-top:12px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .shots img{flex:0 0 auto;width:70%;max-width:260px;height:auto;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.35);scroll-snap-align:center}
+  .shots::-webkit-scrollbar{height:6px}
+  .shots::-webkit-scrollbar-thumb{background:rgba(62,227,155,.25);border-radius:3px}
   footer{margin-top:34px;text-align:center;color:#7E9A8D;font-size:13px}
   footer a{color:#8FBFA9}
   a{color:var(--green)}
