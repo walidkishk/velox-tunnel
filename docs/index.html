@@ -171,27 +171,5 @@
   </footer>
 
 </div>
-<script>
-(function(){
-  var meta=document.getElementById('verline'), dl=document.getElementById('dl');
-  if(!meta||!window.fetch) return;
-  var done=false;
-  var ctl=window.AbortController?new AbortController():null;
-  var timer=setTimeout(function(){ if(!done && ctl) ctl.abort(); }, 4500);
-  fetch('https://api.github.com/repos/walidkishk/velox-tunnel/releases/latest', ctl?{signal:ctl.signal}:{})
-    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(j){
-      var tag=String(j.tag_name||'').replace(/^v/i,'');
-      if(!/^[0-9][0-9.]*$/.test(tag)) throw 0;
-      var apk=(j.assets||[]).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
-      var latest=((j.assets||[]).filter(function(a){ return /-latest\.apk$/i.test(a.name); })[0])||apk;
-      var mb=apk&&apk.size?Math.round(apk.size/1048576):0;
-      meta.innerHTML='الإصدار <b>'+tag+'</b>'+(mb?' · الحجم <b>'+mb+' ميجا</b>':'')+' · أندرويد <b>5.0</b> وأحدث';
-      if(dl&&latest&&latest.browser_download_url){ dl.href=latest.browser_download_url; }
-      done=true; clearTimeout(timer);
-    })
-    .catch(function(){ /* keep the neutral line: no version shown */ });
-})();
-</script>
 </body>
 </html>
